@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VibeMassage - Professional vibration massage therapy app for Android. Experience customizable massage therapy with relaxing sounds.">
+    <title>VibeMassage - Professional Relaxation & Wellness App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #FFFFFF;
+            background-color: #0F0F0F;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1E1E1E;
+            padding: 1.2rem 0;
+            box-shadow: 0 2px 8px rgba(255, 64, 129, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #333333;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #FF4081;
+            letter-spacing: -0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #CCCCCC;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #FF4081;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #FF4081 0%, #FF6FA0 100%);
+            color: white;
+            padding: 100px 40px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .hero .subtitle {
+            font-size: 0.95rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.85;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #FFFFFF;
+            color: #FF4081;
+            padding: 14px 45px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button:hover {
+            background: #F0F0F0;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 40px;
+            background: #0F0F0F;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #FF4081;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: #CCCCCC;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background: #1E1E1E;
+            padding: 40px;
+            border-radius: 8px;
+            border-left: 4px solid #FF4081;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 10px 30px rgba(255, 64, 129, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            color: #FF4081;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: #CCCCCC;
+            line-height: 1.7;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 100px 40px;
+            background: #1E1E1E;
+        }
+
+        .benefits .section-title {
+            color: #FF4081;
+        }
+
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-item {
+            padding: 30px;
+            background: #0F0F0F;
+            border-radius: 8px;
+            border-top: 3px solid #FF4081;
+            box-shadow: 0 2px 8px rgba(255, 64, 129, 0.1);
+        }
+
+        .benefit-item h4 {
+            color: #03DAC5;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .benefit-item p {
+            color: #CCCCCC;
+            line-height: 1.6;
+        }
+
+        /* Specifications Section */
+        .specifications {
+            padding: 100px 40px;
+            background: #0F0F0F;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .spec-item {
+            text-align: center;
+        }
+
+        .spec-value {
+            font-size: 2rem;
+            color: #FF4081;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .spec-label {
+            color: #CCCCCC;
+            font-size: 0.95rem;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 100px 40px;
+            background: #1E1E1E;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            padding: 25px;
+            background: #0F0F0F;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid #333333;
+        }
+
+        .faq-item:hover {
+            border-left-color: #FF4081;
+            box-shadow: 0 4px 12px rgba(255, 64, 129, 0.1);
+        }
+
+        .faq-item h4 {
+            color: #FF4081;
+            margin-bottom: 0;
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-toggle {
+            font-weight: 700;
+            color: #FF4081;
+        }
+
+        .faq-answer {
+            display: none;
+            margin-top: 1rem;
+            color: #CCCCCC;
+            line-height: 1.7;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 40px;
+            background: linear-gradient(135deg, #FF4081 0%, #FF6FA0 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .download-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .store-button {
+            display: inline-block;
+            padding: 14px 35px;
+            background: white;
+            border: none;
+            color: #FF4081;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .store-button:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #0F0F0F;
+            color: white;
+            padding: 50px 40px;
+            border-top: 1px solid #333333;
+        }
+
+        footer .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #FF4081;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #FF4081;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #FF80AB;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #333333;
+            padding-top: 2rem;
+            color: #CCCCCC;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav .container {
+                padding: 0 20px;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .features, .benefits, .specifications, .faq, .cta-section {
+                padding: 60px 20px;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">VibeMassage</div>
+            <ul>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#benefits">Benefits</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="privacy-policy.html">Privacy</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Professional Massage Therapy<br>at Your Fingertips</h1>
+            <p>Experience customizable vibration therapy combined with scientifically-designed relaxation sounds</p>
+            <p class="subtitle">Free | No Ads | 100% Private | Works Offline</p>
+            <a href="https://play.google.com/store/apps/details?id=com.vibemassage" class="cta-button">Download Now</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Comprehensive Features</h2>
+                <p class="section-subtitle">Everything you need for a professional relaxation experience</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>5 Premium Sound Profiles</h3>
+                    <p>Ocean Waves, Rain, Forest Ambiance, White Noise, and Meditation Bell. All scientifically selected to promote relaxation and better sleep quality.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Adjustable Intensity Control</h3>
+                    <p>Fine-tune vibration intensity from 1-100% with real-time feedback. Customize your massage to your exact preferences and comfort level.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Flexible Session Durations</h3>
+                    <p>Choose sessions from 1 to 30 minutes. Perfect for quick breaks or extended relaxation sessions with visual countdown timer.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Custom Preset Configuration</h3>
+                    <p>Create and save unlimited personalized massage configurations. Access your favorites instantly with a single tap.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Modern Material Design 3</h3>
+                    <p>Professionally designed interface with responsive layouts. Supports dark theme and optimized for all screen sizes.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Complete Privacy Protection</h3>
+                    <p>All data stored locally on your device. No servers, no tracking, no analytics. Your preferences stay private.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Wellness Benefits</h2>
+                <p class="section-subtitle">Scientifically-backed benefits for your health and wellbeing</p>
+            </div>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <h4>Stress Relief & Relaxation</h4>
+                    <p>Clinical studies show vibration therapy significantly reduces stress hormones. Perfect for managing daily tension and anxiety.</p>
+                </div>
+                <div class="benefit-item">
+                    <h4>Improved Sleep Quality</h4>
+                    <p>Our Sleep Mode preset combines gentle vibrations with calming sounds to promote deeper, more restful sleep patterns.</p>
+                </div>
+                <div class="benefit-item">
+                    <h4>Muscle Recovery & Tension Relief</h4>
+                    <p>Deep tissue massage setting helps relieve muscle tension and supports post-workout recovery effectively.</p>
+                </div>
+                <div class="benefit-item">
+                    <h4>Anxiety & Panic Management</h4>
+                    <p>Regular use can help manage anxiety symptoms. Provides immediate relief during stressful moments throughout your day.</p>
+                </div>
+                <div class="benefit-item">
+                    <h4>Meditation Support</h4>
+                    <p>Enhance your meditation practice with synchronized vibration and sound. Helps deepen focus and mindfulness.</p>
+                </div>
+                <div class="benefit-item">
+                    <h4>No Cost, Always Available</h4>
+                    <p>Completely free with all features included. Works offline anywhere, anytime. No subscriptions or hidden charges.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specifications Section -->
+    <section class="specifications" id="specs">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Technical Specifications</h2>
+                <p class="section-subtitle">Built with modern technology standards</p>
+            </div>
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <div class="spec-value">Android 7.0+</div>
+                    <div class="spec-label">Minimum Requirements</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-value">94%</div>
+                    <div class="spec-label">Device Compatibility</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-value">Target API 35</div>
+                    <div class="spec-label">Latest Android Support</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-value">0 MB</div>
+                    <div class="spec-label">Cloud Storage Required</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <h4>Is VibeMassage completely free to use? <span class="faq-toggle">+</span></h4>
+                    <div class="faq-answer">
+                        Yes, VibeMassage is completely free with all premium features included. There are no hidden charges, premium subscriptions, or advertisements. You get full access to all 5 preset configurations, custom settings, and relaxation sounds from day one.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <h4>Does the app require an internet connection? <span class="faq-toggle">+</span></h4>
+                    <div class="faq-answer">
+                        No, VibeMassage works completely offline. All sounds are generated directly on your device, and all preferences are stored locally. This also means better privacy and faster performance since no data is transmitted externally.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <h4>What Android version do I need? <span class="faq-toggle">+</span></h4>
+                    <div class="faq-answer">
+                        VibeMassage requires Android 7.0 (API 24) or higher and is compatible with 94% of Android devices. The app is updated to work with the latest Android 15 and supports all modern Android features.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <h4>How is my personal data protected? <span class="faq-toggle">+</span></h4>
+                    <div class="faq-answer">
+                        All your preferences and custom presets are stored exclusively on your device using Android's secure storage system. We don't collect, transmit, or store any personal information on external servers. Complete privacy is guaranteed with zero analytics tracking.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <h4>Can I use it for meditation and mindfulness? <span class="faq-toggle">+</span></h4>
+                    <div class="faq-answer">
+                        Absolutely. VibeMassage is excellent for meditation and mindfulness practices. The Meditation Bell sound combined with gentle vibrations helps deepen your meditation experience. Try our Sleep Mode for relaxing mindfulness sessions.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <h4>Does the app drain my battery quickly? <span class="faq-toggle">+</span></h4>
+                    <div class="faq-answer">
+                        No, VibeMassage is highly optimized for battery efficiency. The vibration motor and audio playback use minimal power. A typical 30-minute session uses less than 5% of your device's battery capacity.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Experience Professional Relaxation?</h2>
+            <p>Join thousands of users enjoying improved sleep, reduced stress, and better wellness</p>
+            <div class="download-buttons">
+                <a href="https://play.google.com/store/apps/details?id=com.vibemassage" class="store-button">Download on Google Play</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-section">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#benefits">Benefits</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="https://play.google.com/store/apps/details?id=com.vibemassage">Download</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Policies</h4>
+                <ul>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="mailto:privacy@vibemassage.app">Contact Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>About</h4>
+                <ul>
+                    <li><a href="privacy-policy.html#compliance">GDPR Compliant</a></li>
+                    <li><a href="privacy-policy.html#children">Child Safety</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 VibeMassage. All rights reserved. | Professional wellness technology for modern living.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFaq(element) {
+            element.classList.toggle('active');
+            const toggle = element.querySelector('.faq-toggle');
+            toggle.textContent = element.classList.contains('active') ? '−' : '+';
+        }
+
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
